@@ -12,6 +12,16 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
+// Twin Lanterns 双灯找不同 — entrypoint notes for this entry.
+// The game itself lives in game/index.html: four hand-drawn SVG scenes
+// (Harbor Dawn, Kitchen Morning, Lantern Lane, Market Day), seven
+// differences per level, bilingual Chinese/English UI, streak bonuses,
+// a progress bar, hints, keyboard controls, and a confetti finish.
+// Everything runs offline in a desktop browser with no network calls.
+const ENTRY_NAME = 'Twin Lanterns — Spot the Difference';
+const ENTRY_LEVELS = ['Harbor Dawn', 'Kitchen Morning', 'Lantern Lane', 'Market Day'];
+console.log(`${ENTRY_NAME}: packaging ${ENTRY_LEVELS.length} levels (${ENTRY_LEVELS.join(', ')})`);
+
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
