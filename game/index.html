@@ -23,12 +23,27 @@ button:hover{background:#ffe6ae}button:disabled{opacity:.45;cursor:default}
 #msg{text-align:center;font-size:19px;min-height:28px;color:#ffe6ae}
 footer{text-align:center;color:#9aa7c7;padding:0 12px 24px;font-size:14px}
 kbd{background:#24335c;border-radius:4px;padding:1px 7px}
+.progresswrap{max-width:760px;margin:2px auto 4px;height:12px;background:#1d2947;
+ border:1px solid #43548a;border-radius:999px;overflow:hidden}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ff8fa3);
+ border-radius:999px;transition:width .45s ease}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:9;pointer-events:none;
+ animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
+.winbanner{animation:pop .5s ease}
+@media (max-width:640px){h1{font-size:25px}.pill{font-size:14px;padding:6px 12px}
+ button{font-size:14px;padding:7px 14px}.scene{width:94vw}}
 </style></head><body>
 <header><h1>🏮 Twin Lanterns <span class="cn">双灯找不同</span></h1>
 <div class="sub">Two pictures, a few sneaky changes. Find them all! 两幅图里藏着几处不同，全部找出来！</div></header>
 <div class="bar levels" id="levels"></div>
 <div class="bar">
 <span class="pill">🔍 <span id="found">0</span>/<span id="total">7</span> found 已找到 · <span id="remain">7</span> remain 还剩</span>
+<span class="pill">🔥 Streak 连对 <span id="streak">0</span></span>
+<span class="pill">🏅 Best 最佳 <span id="best">-</span></span>
+</div>
+<div class="progresswrap"><div id="progress"></div></div>
+<div class="bar">
 <span class="pill">⏱ <span id="time">0:00</span></span>
 <span class="pill">⭐ <span id="score">0</span></span>
 <span class="pill">❌ <span id="misses">0</span></span>
@@ -95,36 +110,89 @@ ${[56,140,224,308].map((x,i)=>`<g><line x1="${x}" y1="${78-i*4}" x2="${x}" y2="9
 <path d="M196 234 q4 4 8 0" stroke="#222" fill="none" stroke-width="3"/>
 ${v?'':'<circle cx="200" cy="242" r="6" fill="#ffd166"/>'}</g>
 <g fill="#ffd166"><circle cx="104" cy="156" r="${v?10:5}"/><circle cx="280" cy="174" r="${v?9:5}"/></g>
-<path d="M120 282 Q200 268 280 282" stroke="#7be0ff" fill="none" stroke-width="4" opacity=".6"/></svg>`}
+<path d="M120 282 Q200 268 280 282" stroke="#7be0ff" fill="none" stroke-width="4" opacity=".6"/></svg>`},
+{name:"Market Day 集市日",diffs:[[20,24],[78,20],[50,38],[30,62],[68,60],[46,84],[86,84]],scene:v=>`
+<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#fdebd3"/>
+<rect y="222" width="400" height="78" fill="#d9a679"/>
+<circle cx="80" cy="72" r="${v?17:24}" fill="#ffb703"/>
+<g stroke="#e76f51" stroke-width="5" stroke-linecap="round">
+<path d="M80 30 V14 M42 44 L32 32 M118 44 L128 32"/></g>
+<g><path d="M258 66 L368 66 L348 34 L278 34Z" fill="#2a9d8f"/>
+<rect x="272" y="66" width="82" height="58" fill="#f4f1de"/>
+<rect x="292" y="84" width="42" height="40" fill="${v?'#e76f51':'#264653'}"/>
+<circle cx="313" cy="72" r="${v?0:7}" fill="#ffd166"/></g>
+<g><path d="M30 168 L196 168 L176 128 L50 128Z" fill="#e63946"/>
+<path d="M74 128 L66 168 M112 128 L112 168 M150 128 L158 168" stroke="#fff" stroke-width="9"/>
+<rect x="44" y="168" width="138" height="54" fill="#8a5a3b"/>
+<g fill="#f4a261"><circle cx="76" cy="192" r="13"/><circle cx="104" cy="186" r="13"/>
+<circle cx="132" cy="192" r="13"/><circle cx="90" cy="206" r="12"/>
+<circle cx="120" cy="206" r="12" fill="${v?'#2a9d8f':'#f4a261'}"/></g></g>
+<g><rect x="226" y="158" width="118" height="64" fill="#6d6875"/>
+<path d="M216 160 L285 124 L354 160Z" fill="#457b9d"/>
+<g fill="#ffd166"><circle cx="252" cy="190" r="11"/><circle cx="282" cy="184" r="11"/>
+<circle cx="312" cy="190" r="11" fill="${v?'#ef476f':'#ffd166'}"/></g>
+<rect x="240" y="206" width="90" height="10" fill="#4a4754"/></g>
+<g><ellipse cx="184" cy="256" rx="34" ry="12" fill="#b08968"/>
+<path d="M158 250 q26-34 52 0" stroke="#7f5539" fill="none" stroke-width="8"/>
+<circle cx="184" cy="252" r="${v?0:9}" fill="#e63946"/></g>
+<g><circle cx="344" cy="252" r="17" fill="#81b29a"/>
+<path d="M344 235 q4-16 20-18" stroke="#588157" fill="none" stroke-width="6"/>
+<circle cx="338" cy="248" r="3" fill="#222"/><circle cx="352" cy="248" r="3" fill="#222"/>
+<path d="M338 260 q6 5 12 0" stroke="#222" fill="none" stroke-width="3"/>
+${v?'':'<circle cx="344" cy="240" r="5" fill="#ffd166"/>'}</g>
+<g fill="#e76f51"><circle cx="200" cy="114" r="${v?11:6}"/>
+<circle cx="120" cy="96" r="5"/><circle cx="372" cy="120" r="5"/></g>
+<path d="M16 284 Q110 270 200 284 T384 284" stroke="#fff3e0"
+ fill="none" stroke-width="5" opacity=".75"/></svg>`}
 ];
 let level=0,found=new Set(),misses=0,score=0,hints=3,secs=0,timer=null,done=false;
+let streak=0,bestStreak=0;
+const bestKey="twin-lanterns-best";
+function loadBest(){try{const b=localStorage.getItem(bestKey);
+ $("best").textContent=b?b+" pts":"-"}catch(e){$("best").textContent="-"}}
+function saveBest(){try{const b=+localStorage.getItem(bestKey)||0;
+ if(score>b){localStorage.setItem(bestKey,score);$("best").textContent=score+" pts"}}catch(e){}}
+function confetti(){const colors=["#ffd166","#ff8fa3","#7be0ff","#95d5b2","#f4a261"];
+ for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";
+  d.style.left=Math.random()*100+"vw";d.style.background=colors[i%colors.length];
+  d.style.animationDelay=(Math.random()*0.7)+"s";
+  d.style.transform="rotate("+(Math.random()*360)+"deg)";
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
+function praise(){if(streak>=5)return "🔥 On fire! 连对五次，太厉害了！";
+ if(streak>=3)return "✨ Three in a row! 三连对！";
+ return "🎉 Found one! 找到一个！"}
 const $=id=>document.getElementById(id);
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function renderLevels(){$("levels").innerHTML=LEVELS.map((l,i)=>`<button class="${i==level?'on':''}" onclick="start(${i})">${i+1}. ${l.name}</button>`).join("")}
 function start(i){level=i;found=new Set();misses=0;score=0;hints=3;secs=0;done=false;
+ streak=0;bestStreak=0;$("msg").classList.remove("winbanner");loadBest();
  $("left").innerHTML=LEVELS[i].scene(0);$("right").innerHTML=LEVELS[i].scene(1);
  $("total").textContent=LEVELS[i].diffs.length;$("msg").textContent="Click a difference in either picture. 点击任意一幅图中的不同之处。";
  clearInterval(timer);timer=setInterval(()=>{if(!done){secs++;$("time").textContent=fmt(secs)}},1000);
  renderLevels();update()}
 function update(){$("found").textContent=found.size;$("remain").textContent=LEVELS[level].diffs.length-found.size;
  $("score").textContent=score;$("misses").textContent=misses;$("time").textContent=fmt(secs);
- $("hint").textContent=`💡 Hint 提示 (${hints})`;$("hint").disabled=hints<=0||done}
+ $("hint").textContent=`💡 Hint 提示 (${hints})`;$("hint").disabled=hints<=0||done;
+ $("streak").textContent=streak;
+ $("progress").style.width=(found.size/LEVELS[level].diffs.length*100)+"%"}
 function mark(x,y,cls){for(const id of["left","right"]){const d=document.createElement("div");d.className=cls;
  d.style.left=x+"%";d.style.top=y+"%";$(id).appendChild(d);if(cls!="mark")setTimeout(()=>d.remove(),1700)}}
 function click(e){if(done)return;const r=e.currentTarget.getBoundingClientRect();
  const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
  const idx=LEVELS[level].diffs.findIndex((d,i)=>!found.has(i)&&Math.hypot(d[0]-x,(d[1]-y)*0.75)<7);
- if(idx>=0){found.add(idx);score+=100;mark(...LEVELS[level].diffs[idx],"mark");
-  $("msg").textContent=`🎉 Found one! 找到一个！ ${LEVELS[level].diffs.length-found.size} to go 还剩 ${LEVELS[level].diffs.length-found.size} 个`;
+ if(idx>=0){found.add(idx);streak++;bestStreak=Math.max(bestStreak,streak);
+  score+=100+(streak>=3?25:0);mark(...LEVELS[level].diffs[idx],"mark");
+  $("msg").textContent=`${praise()} ${LEVELS[level].diffs.length-found.size} to go 还剩 ${LEVELS[level].diffs.length-found.size} 个`;
   if(found.size==LEVELS[level].diffs.length){done=true;const bonus=Math.max(0,300-secs*2-misses*20);score+=bonus;
-   $("msg").textContent=`🏆 Level complete! 过关！ Time 用时 ${fmt(secs)} · Score 分数 ${score} (bonus 奖励 ${bonus})`}}
- else{misses++;score=Math.max(0,score-15);mark(x,y,"miss");$("msg").textContent="Not there — keep looking! 不在那里，再找找！"}
+   saveBest();confetti();$("msg").classList.add("winbanner");
+   $("msg").textContent=`🏆 Level complete! 过关！ Time 用时 ${fmt(secs)} · Score 分数 ${score} (bonus 奖励 ${bonus}) · Best streak 最高连对 ${bestStreak}`}}
+ else{misses++;streak=0;score=Math.max(0,score-15);mark(x,y,"miss");$("msg").textContent="Not there — keep looking! 不在那里，再找找！"}
  update()}
 $("left").onclick=click;$("right").onclick=click;
 $("hint").onclick=()=>{if(hints<=0||done)return;const i=LEVELS[level].diffs.findIndex((d,j)=>!found.has(j));
  if(i<0)return;hints--;score=Math.max(0,score-30);mark(...LEVELS[level].diffs[i],"hintring");update()};
 $("restart").onclick=()=>start(level);
-document.onkeydown=e=>{if(e.key>="1"&&e.key<="3")start(+e.key-1);
+document.onkeydown=e=>{if(e.key>="1"&&e.key<="4")start(+e.key-1);
  if(e.key.toLowerCase()=="h")$("hint").click();if(e.key.toLowerCase()=="r")start(level)};
 start(0);
 </script></body></html>
